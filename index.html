@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#5E7A3A">
+<title>건강·제철 밥상 — 7일 제철 집밥 식단표 · 레시피 32종 · 자동 장보기</title>
+<meta name="description" content="40~60대를 위한 큰 글씨 제철 집밥 웹앱. 이번 주 7일 건강 밥상, 계절별 집밥 레시피 32종, 인분 자동 계산 장보기, 저염 양념 팁을 무료로 제공합니다. 설치 없음, 입력값은 내 브라우저에만 저장.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="건강·제철 밥상 — 7일 제철 집밥 식단표 · 레시피 32종 · 자동 장보기">
+<meta property="og:description" content="계절과 인분만 고르면 이번 주 7일 밥상이 완성! 계절 집밥 레시피 32종, 인분 자동 계산 재료, 카톡 공유·장보기 복사까지 무료.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235E7A3A'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif'%3E%F0%9F%8D%B1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="site-head">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#main">🍽️ 건강·제철 밥상</a>
+      <button id="bigtext-toggle" class="bigtext-btn" type="button" aria-pressed="false">🔎 글씨 크게</button>
+    </div>
+  </header>
+  <nav class="tabbar wrap" role="tablist" aria-label="메뉴">
+    <button class="tab-btn active" id="tabbtn-meal" role="tab" type="button" aria-selected="true" aria-controls="panel-meal" data-tab="meal">
+      <span class="tab-ico" aria-hidden="true">📅</span><span class="tab-txt">이번 주 <br>건강 밥상</span>
+    </button>
+    <button class="tab-btn" id="tabbtn-recipes" role="tab" type="button" aria-selected="false" aria-controls="panel-recipes" data-tab="recipes" tabindex="-1">
+      <span class="tab-ico" aria-hidden="true">🍳</span><span class="tab-txt">집밥 <br>레시피</span>
+    </button>
+    <button class="tab-btn" id="tabbtn-shopping" role="tab" type="button" aria-selected="false" aria-controls="panel-shopping" data-tab="shopping" tabindex="-1">
+      <span class="tab-ico" aria-hidden="true">🛒</span><span class="tab-txt">자동 <br>장보기</span>
+    </button>
+    <button class="tab-btn" id="tabbtn-tips" role="tab" type="button" aria-selected="false" aria-controls="panel-tips" data-tab="tips" tabindex="-1">
+      <span class="tab-ico" aria-hidden="true">💡</span><span class="tab-txt">계절 <br>살림 팁</span>
+    </button>
+  </nav>
+</div>
+
+<main id="main">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <p class="eyebrow">무료 도구 · 설치 없음 · <b>입력값은 내 브라우저에만 저장</b></p>
+    <h1 id="hero-title">🍽️ 건강·제철 밥상</h1>
+    <p class="hero-sub">계절과 인분만 고르면 이번 주 7일 밥상이 뚝딱 —<br class="only-desktop"> 제철 집밥 레시피 32종 · 인분 자동 계산 장보기 · 저염 양념 팁</p>
+    <ul class="hero-chips" aria-label="핵심 안내">
+      <li>비용 <b>0원</b> · 외부 광고 스크립트 없음</li>
+      <li>기록은 <b>이 브라우저(localStorage)</b>에만 저장</li>
+      <li>기준일 <b>2026.12.25</b></li>
+    </ul>
+    <div class="notice" id="health-notice" role="note">
+      <b>📌 꼭 읽어 주세요</b>
+      <p>일반적인 건강한 집밥·저염·소화 편한 제철 식단 참고 정보이며, 질환·특이체질·복용약이 있는 경우 담당 의사·영양사와 상의하세요.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 📅 이번 주 건강 밥상                                          -->
+  <!-- ============================================================ -->
+  <section class="panel wrap" id="panel-meal" role="tabpanel" aria-labelledby="tabbtn-meal">
+    <div class="panel-head">
+      <h2>📅 이번 주 건강 밥상</h2>
+      <p class="panel-sub">계절·인분·스타일을 고르면 월~일 7일 × 아침·점심·저녁을 맞춰 드려요.</p>
+    </div>
+
+    <div class="control-box" aria-label="밥상 설정">
+      <div class="ctrl-row">
+        <span class="ctrl-label" id="lbl-season">계절</span>
+        <div class="seg" id="season-group" role="group" aria-labelledby="lbl-season">
+          <button type="button" data-season="winter" aria-pressed="true">❄️ 겨울</button>
+          <button type="button" data-season="spring" aria-pressed="false">🌱 봄</button>
+          <button type="button" data-season="summer" aria-pressed="false">☀️ 여름</button>
+          <button type="button" data-season="autumn" aria-pressed="false">🍂 가을</button>
+        </div>
+      </div>
+      <div class="ctrl-row">
+        <span class="ctrl-label" id="lbl-servings">인분</span>
+        <div class="seg" id="servings-group" role="group" aria-labelledby="lbl-servings">
+          <button type="button" data-servings="1" aria-pressed="false">1인</button>
+          <button type="button" data-servings="2" aria-pressed="true">2인</button>
+          <button type="button" data-servings="3" aria-pressed="false">3인</button>
+          <button type="button" data-servings="4" aria-pressed="false">4인</button>
+        </div>
+      </div>
+      <div class="ctrl-row">
+        <span class="ctrl-label" id="lbl-style">스타일</span>
+        <div class="seg" id="style-group" role="group" aria-labelledby="lbl-style">
+          <button type="button" data-style="all" aria-pressed="true">전체</button>
+          <button type="button" data-style="lowsalt" aria-pressed="false">저염 중심</button>
+          <button type="button" data-style="digest" aria-pressed="false">소화 편함</button>
+          <button type="button" data-style="quick15" aria-pressed="false">15분 초간단</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-actions">
+      <button id="replan-btn" class="btn btn-ghost" type="button">🔀 전체 다시 짜기</button>
+      <button id="week-to-shopping" class="btn btn-primary" type="button">🛒 이 주간 식단 장보기 담기</button>
+      <button id="week-copy" class="btn btn-ghost" type="button">📋 가족 카톡 공유 복사</button>
+    </div>
+    <p class="week-meta" id="week-meta" aria-live="polite"></p>
+    <div class="week-grid" id="week-grid"></div>
+    <p class="foot-note">※ 같은 계절·스타일 안에서 마음에 안 드는 끼니는 <b>🔄 바꾸기</b>로 하나씩 바꿀 수 있어요. 요리 이름을 누르면 레시피가 열려요.</p>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 🍳 집밥 레시피                                               -->
+  <!-- ============================================================ -->
+  <section class="panel wrap" id="panel-recipes" role="tabpanel" aria-labelledby="tabbtn-recipes" hidden>
+    <div class="panel-head">
+      <h2>🍳 집밥 레시피 <span class="count-badge" id="recipe-count">32종</span></h2>
+      <p class="panel-sub">검색하거나 계절·태그로 골라 보세요. 카드를 누르면 인분에 맞춘 재료와 쉬운 조리법이 열려요.</p>
+    </div>
+
+    <div class="recipe-tools">
+      <label class="search-wrap" for="recipe-search">
+        <span class="sr-only">레시피 검색</span>
+        <input id="recipe-search" type="search" placeholder="🔍 레시피·재료 검색 (예: 시래기, 두부)" autocomplete="off">
+      </label>
+      <div class="filter-row">
+        <span class="ctrl-label" id="lbl-rseason">계절</span>
+        <div class="seg" id="recipe-season-group" role="group" aria-labelledby="lbl-rseason">
+          <button type="button" data-rseason="all" aria-pressed="true">전체</button>
+          <button type="button" data-rseason="winter" aria-pressed="false">겨울</button>
+          <button type="button" data-rseason="spring" aria-pressed="false">봄</button>
+          <button type="button" data-rseason="summer" aria-pressed="false">여름</button>
+          <button type="button" data-rseason="autumn" aria-pressed="false">가을</button>
+        </div>
+      </div>
+      <div class="filter-row">
+        <span class="ctrl-label" id="lbl-rtag">태그</span>
+        <div class="seg" id="recipe-tag-group" role="group" aria-labelledby="lbl-rtag">
+          <button type="button" data-rtag="all" aria-pressed="true">전체</button>
+          <button type="button" data-rtag="lowsalt" aria-pressed="false">저염</button>
+          <button type="button" data-rtag="digest" aria-pressed="false">소화 편함</button>
+          <button type="button" data-rtag="quick15" aria-pressed="false">15분 초간단</button>
+        </div>
+      </div>
+      <div class="filter-row">
+        <span class="ctrl-label" id="lbl-rservings">인분</span>
+        <div class="seg" id="recipe-servings-group" role="group" aria-labelledby="lbl-rservings">
+          <button type="button" data-servings="1" aria-pressed="false">1인</button>
+          <button type="button" data-servings="2" aria-pressed="true">2인</button>
+          <button type="button" data-servings="3" aria-pressed="false">3인</button>
+          <button type="button" data-servings="4" aria-pressed="false">4인</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="recipe-grid" id="recipe-list"></div>
+    <p class="empty" id="recipe-empty" hidden>검색 결과가 없어요. 다른 낱말이나 다른 계절로 찾아보세요.</p>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 🛒 자동 장보기                                               -->
+  <!-- ============================================================ -->
+  <section class="panel wrap" id="panel-shopping" role="tabpanel" aria-labelledby="tabbtn-shopping" hidden>
+    <div class="panel-head">
+      <h2>🛒 자동 장보기</h2>
+      <p class="panel-sub">식단·레시피에서 담은 재료를 같은 재료끼리 합쳐 단위까지 정리했어요. 장 보면서 체크해 보세요.</p>
+    </div>
+
+    <div class="shop-top">
+      <p class="shop-summary" id="shop-summary" aria-live="polite">담은 재료 0종</p>
+      <div class="shop-actions">
+        <button id="shop-copy" class="btn btn-primary" type="button">📋 카톡용 장보기 복사</button>
+        <button id="shop-clear-checked" class="btn btn-ghost" type="button">🧹 체크한 것 지우기</button>
+        <button id="shop-clear-all" class="btn btn-ghost" type="button">🗑 전체 비우기</button>
+      </div>
+    </div>
+
+    <form class="shop-add" id="shop-add-form" autocomplete="off">
+      <h3 class="shop-add-title">➕ 직접 추가</h3>
+      <div class="shop-add-row">
+        <label class="sr-only" for="shop-add-name">재료 이름</label>
+        <input id="shop-add-name" type="text" placeholder="재료 이름 (예: 대파)" maxlength="30">
+        <label class="sr-only" for="shop-add-qty">수량</label>
+        <input id="shop-add-qty" type="number" inputmode="decimal" step="0.1" min="0" placeholder="수량">
+        <label class="sr-only" for="shop-add-unit">단위</label>
+        <input id="shop-add-unit" type="text" placeholder="단위 (예: 대)" maxlength="6">
+        <label class="sr-only" for="shop-add-cat">분류</label>
+        <select id="shop-add-cat"></select>
+        <button id="shop-add-btn" class="btn btn-ghost" type="submit">추가</button>
+      </div>
+    </form>
+
+    <div id="shop-list" class="shop-list"></div>
+    <p class="empty" id="shop-empty">장보기 목록이 비어 있어요. ‘📅 이번 주 건강 밥상’의 <b>🛒 이 주간 식단 장보기 담기</b>나 레시피의 <b>🛒 장보기에 담기</b>를 눌러 보세요.</p>
+
+    <!-- ADSENSE SLOT -->
+    <section class="coupang-box" id="shop-coupang" aria-labelledby="shop-coupang-title">
+      <h3 id="shop-coupang-title">🧂 주방·식재료 추천</h3>
+      <div class="coupang-grid" id="coupang-shop"></div>
+      <p class="disclosure" id="shop-disclosure"></p>
+      <p class="cp-note" id="shop-coupang-note"></p>
+    </section>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- 💡 계절 살림 팁                                              -->
+  <!-- ============================================================ -->
+  <section class="panel wrap" id="panel-tips" role="tabpanel" aria-labelledby="tabbtn-tips" hidden>
+    <div class="panel-head">
+      <h2>💡 계절 살림 팁</h2>
+      <p class="panel-sub">소금·간장을 줄이는 양념 비율과 제철 식재료 손질·보관법을 모았어요.</p>
+    </div>
+
+    <section class="tip-section" aria-labelledby="salt-title">
+      <h3 id="salt-title">🧂 저염 양념 황금비율 대체표</h3>
+      <div class="table-wrap">
+        <table class="salt-table">
+          <thead>
+            <tr><th scope="col">원래 양념</th><th scope="col">줄인 대체 비율</th><th scope="col">감칠맛 포인트</th></tr>
+          </thead>
+          <tbody id="salt-tbody"></tbody>
+        </table>
+      </div>
+      <p class="tip-note" id="salt-note"></p>
+    </section>
+
+    <section class="tip-section" aria-labelledby="storage-title">
+      <h3 id="storage-title">🥬 제철 식재료 손질·보관법</h3>
+      <div class="storage-grid" id="storage-grid"></div>
+    </section>
+
+    <!-- ADSENSE SLOT -->
+    <section class="coupang-box" id="tips-coupang" aria-labelledby="tips-coupang-title">
+      <h3 id="tips-coupang-title">🧂 쿠팡 파트너스 추천 주방템 4종</h3>
+      <div class="coupang-grid" id="coupang-tips"></div>
+      <p class="disclosure" id="tips-disclosure"></p>
+      <p class="cp-note" id="tips-coupang-note"></p>
+    </section>
+
+    <section class="tip-section crosslinks" aria-labelledby="cross-title">
+      <h3 id="cross-title">🔗 함께 쓰면 좋은 무료 도구</h3>
+      <ul class="link-list" id="cross-apps"></ul>
+      <h4 class="cross-sub">🧾 크몽 디지털 상품</h4>
+      <ul class="link-list" id="cross-kmong"></ul>
+    </section>
+  </section>
+</main>
+
+<footer class="site-footer wrap">
+  <p class="disclaimer-final" id="footer-notice"></p>
+  <p class="footer-small">무료 · 설치 없음 · 외부 서버 없음 · 모든 입력은 이 브라우저(localStorage <code>seasonal_table_v1</code>)에만 저장됩니다. · 기준일 2026-12-25</p>
+</footer>
+
+<!-- 레시피 상세 모달 -->
+<div class="modal-backdrop" id="recipe-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+    <div class="modal-head">
+      <div>
+        <p class="modal-eyebrow" id="modal-eyebrow"></p>
+        <h2 id="modal-title"></h2>
+      </div>
+      <button id="modal-close" class="icon-btn" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-meta" id="modal-meta"></div>
+      <h3 class="modal-h">🧺 재료 <span class="servings-note" id="modal-servings">2인 기준</span></h3>
+      <ul class="ing-list" id="modal-ingredients"></ul>
+      <h3 class="modal-h">👩‍🍳 쉽게 따라하는 조리법</h3>
+      <ol class="step-list" id="modal-steps"></ol>
+      <div class="tip-box">
+        <h3>🧂 소금·간장 줄이는 팁</h3>
+        <p id="modal-tip"></p>
+      </div>
+      <p class="modal-note" id="modal-notice"></p>
+    </div>
+    <div class="modal-foot">
+      <button id="modal-add-shopping" class="btn btn-primary" type="button">🛒 장보기에 담기</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
