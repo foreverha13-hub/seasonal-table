@@ -42,13 +42,19 @@ COUPANG = [
     "https://link.coupang.com/a/jLn11qBTqK",
 ]
 APPS = [
+    "https://foreverha13-hub.github.io/baby-benefit-2027/",
     "https://foreverha13-hub.github.io/salary-tax-calc/",
     "https://foreverha13-hub.github.io/business-plan-psst/",
     "https://foreverha13-hub.github.io/pokemon-card-price-Public-/",
 ]
 KMONG = ["https://kmong.com/gig/938053", "https://kmong.com/gig/936313"]
 ALLOWED = set(COUPANG) | set(APPS) | set(KMONG)
-ALLOWED_SOURCE = ALLOWED | {"http://www.w3.org/2000/svg"}
+# SEO 메타(JSON-LD @context·canonical)에 들어가는 표준 URL도 허용
+ALLOWED_SOURCE = ALLOWED | {
+    "http://www.w3.org/2000/svg",
+    "https://schema.org",
+    "https://foreverha13-hub.github.io/seasonal-table/",
+}
 
 # 의학적 효능을 단정하는 표현 — 앱 어디에도 나오면 안 된다.
 FORBIDDEN_MEDICAL = [
@@ -544,7 +550,7 @@ def main():
         check("쿠팡 상품은 4종 서로 다른 상품", len(set(tips_links)) == 4)
 
         app_links = page.eval_on_selector_all("#cross-apps a", "els => els.map(e => e.href)")
-        check("무료 웹앱 3종 크로스링크", sorted(app_links) == sorted(APPS), app_links)
+        check("무료 웹앱 4종 크로스링크", sorted(app_links) == sorted(APPS), app_links)
         km_links = page.eval_on_selector_all("#cross-kmong a", "els => els.map(e => e.href)")
         check("크몽 상품 2종 크로스링크", sorted(km_links) == sorted(KMONG), km_links)
 
@@ -558,7 +564,7 @@ def main():
         external_hrefs = {h for h in hrefs if not h.startswith(base)}
         bad_hrefs = sorted(h for h in external_hrefs if h not in ALLOWED)
         check("페이지의 모든 외부 링크가 허용된 실제 링크", bad_hrefs == [], bad_hrefs)
-        check("외부 링크 개수 = 4(쿠팡)+3(무료앱)+2(크몽)=9", len(external_hrefs) == 9, (len(external_hrefs), sorted(external_hrefs)))
+        check("외부 링크 개수 = 4(쿠팡)+4(무료앱)+2(크몽)=10", len(external_hrefs) == 10, (len(external_hrefs), sorted(external_hrefs)))
 
         src_all = "".join(read_source(f) for f in ("index.html", "app.js", "data.js", "styles.css"))
         src_urls = {u.rstrip(".,;") for u in re.findall(r"https?://[^\s\"'<>)\]]+", src_all)}
@@ -576,8 +582,9 @@ def main():
         html_src = read_source("index.html")
         check("<!-- ADSENSE SLOT --> 주석 자리 존재(index.html)", "<!-- ADSENSE SLOT -->" in html_src)
         check("ADSENSE 자리 2곳(장보기·팁)", html_src.count("<!-- ADSENSE SLOT -->") >= 2, html_src.count("<!-- ADSENSE SLOT -->"))
-        check("외부 폰트/스크립트/CDN 링크 없음",
-              not re.search(r"<(script|link)[^>]+(src|href)=\"https?://", html_src))
+        cdn_tags = re.findall(r"<(?:script|link)[^>]+(?:src|href)=\"https?://[^\"]+\"[^>]*>", html_src)
+        cdn_bad = [t for t in cdn_tags if 'rel="canonical"' not in t]
+        check("외부 폰트/스크립트/CDN 링크 없음", not cdn_bad, cdn_bad[:3])
 
         st = ls_state(page)
         check("localStorage 키 seasonal_table_v1 사용", st is not None and st.get("v") == 1, None if st is None else list(st.keys()))

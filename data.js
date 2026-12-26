@@ -650,6 +650,7 @@ window.SEASONAL_DATA = {
   /* ----------------------------- 크로스링크 ----------------------------- */
   LINKS: {
     apps: [
+      { emoji: '👶', name: '2027 출산·육아 지원금 계산기', desc: '아이맞이지원금·아동기본수당 · 월별 입금 달력 · 체크리스트', url: 'https://foreverha13-hub.github.io/baby-benefit-2027/' },
       { emoji: '💸', name: '연말정산·2027 실수령액 계산기', desc: '2026 vs 2027 월 실수령액 비교 · 연말정산 환급 · 카드 황금비율', url: 'https://foreverha13-hub.github.io/salary-tax-calc/' },
       { emoji: '📄', name: '2027 PSST 사업계획서 작성기', desc: '예비창업패키지·소상공인 표준 초안 · 자금·손익분기점 계산', url: 'https://foreverha13-hub.github.io/business-plan-psst/' },
       { emoji: '🃏', name: '포켓몬 카드 시세 도감', desc: '카드 시세·도감 · 내 컬렉션 관리', url: 'https://foreverha13-hub.github.io/pokemon-card-price-Public-/' }
