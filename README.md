@@ -42,7 +42,7 @@ seasonal-table-webapp/
 ├── styles.css          # 크림(#FBF6EE)·올리브(#5E7A3A)·테라코타(#C4653F) 테마, rem 기반 · .big-text
 ├── data.js             # 레시피 32종 · 계절 풀 · 팁 · 쿠팡 상품 4종 · 크로스링크
 ├── app.js              # 식단 생성/바꾸기, 장보기 합산, 필터, 모달, 복사, localStorage
-├── tests/e2e.py        # Playwright Chromium E2E (158개 체크 · 스크린샷 4장 생성)
+├── tests/e2e.py        # Playwright Chromium E2E (161개 체크 · 스크린샷 4장 생성)
 ├── preview/            # mobile_meal.png · mobile_bigtext.png · mobile_shopping.png · desktop_meal.png
 ├── .nojekyll           # GitHub Pages Jekyll 처리 건너뛰기
 └── README.md
