@@ -48,7 +48,8 @@ APPS = [
     "https://foreverha13-hub.github.io/pokemon-card-price-Public-/",
 ]
 KMONG = ["https://kmong.com/gig/938053", "https://kmong.com/gig/936313"]
-ALLOWED = set(COUPANG) | set(APPS) | set(KMONG)
+LATPEED = ["https://www.latpeed.com/products/jHVGN"]  # 11호 래피드 판매 중
+ALLOWED = set(COUPANG) | set(APPS) | set(KMONG) | set(LATPEED)
 # SEO 메타(JSON-LD @context·canonical)에 들어가는 표준 URL도 허용
 ALLOWED_SOURCE = ALLOWED | {
     "http://www.w3.org/2000/svg",
@@ -554,6 +555,16 @@ def main():
         km_links = page.eval_on_selector_all("#cross-kmong a", "els => els.map(e => e.href)")
         check("크몽 상품 2종 크로스링크", sorted(km_links) == sorted(KMONG), km_links)
 
+        # 11호 키트 카드 (래피드 판매 중)
+        kit11 = page.inner_text("#kit11-card")
+        kit11_href = page.get_attribute("#kit11-card a.kit-cta", "href")
+        kit11_rel = page.get_attribute("#kit11-card a.kit-cta", "rel") or ""
+        kit11_target = page.get_attribute("#kit11-card a.kit-cta", "target")
+        check("#kit11-card 래피드 링크(jHVGN) 노출", kit11_href == LATPEED[0], kit11_href)
+        check("#kit11-card 제목·가격·버튼 문구",
+              "4계절 건강 제철 밥상 식단 장보기 엑셀 키트" in kit11 and "16,000원" in kit11 and "지금 바로 받기 (래피드)" in kit11, kit11[:120])
+        check("#kit11-card 버튼 target=_blank · rel=noopener", kit11_target == "_blank" and "noopener" in kit11_rel, (kit11_target, kit11_rel))
+
         check("가로 넘침 없음(팁 탭)", page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"))
 
         # ---- 정적 검사: URL · 금지 의학 표현 · ADSENSE · localStorage ----
@@ -564,7 +575,7 @@ def main():
         external_hrefs = {h for h in hrefs if not h.startswith(base)}
         bad_hrefs = sorted(h for h in external_hrefs if h not in ALLOWED)
         check("페이지의 모든 외부 링크가 허용된 실제 링크", bad_hrefs == [], bad_hrefs)
-        check("외부 링크 개수 = 4(쿠팡)+4(무료앱)+2(크몽)=10", len(external_hrefs) == 10, (len(external_hrefs), sorted(external_hrefs)))
+        check("외부 링크 개수 = 4(쿠팡)+4(무료앱)+2(크몽)+1(래피드)=11", len(external_hrefs) == 11, (len(external_hrefs), sorted(external_hrefs)))
 
         src_all = "".join(read_source(f) for f in ("index.html", "app.js", "data.js", "styles.css"))
         src_urls = {u.rstrip(".,;") for u in re.findall(r"https?://[^\s\"'<>)\]]+", src_all)}

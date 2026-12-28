@@ -152,6 +152,8 @@
     if (!isFinite(qty) || qty <= 0) return 'skip';
     const ex = state.shop.find(function (x) { return x.name === name; });
     if (ex) {
+      // 단위 정리: 작은술로 먼저 담겼어도 큰술이 들어오면 큰술을 기준 단위로 통일
+      if (ex.unit === '작은술' && unit === '큰술') { ex.qty = ex.qty / 3; ex.unit = '큰술'; }
       const conv = convertQty(qty, unit, ex.unit);
       ex.qty = roundQty(ex.qty + (conv != null ? conv : qty));
       ex.checked = false;
