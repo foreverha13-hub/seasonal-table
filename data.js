@@ -656,8 +656,8 @@ window.SEASONAL_DATA = {
       { emoji: '🃏', name: '포켓몬 카드 시세 도감', desc: '카드 시세·도감 · 내 컬렉션 관리', url: 'https://foreverha13-hub.github.io/pokemon-card-price-Public-/' }
     ],
     kmong: [
-      { emoji: '🧾', name: 'N잡 부업 정산 & 마진계산 올인원 엑셀 템플릿', price: '17,000원', url: 'https://kmong.com/gig/938053' },
-      { emoji: '💬', name: '복붙해서 바로 쓰는 AI 프롬프트 실전 팩 100선', price: '19,000원', url: 'https://kmong.com/gig/936313' }
+      { emoji: '🧾', name: '2027 N잡러 부업 정산 마진 3.3 세금 엑셀', price: '13,000원', url: 'https://kmong.com/gig/938053' },
+      { emoji: '💬', name: '직장인 실무 복붙 AI 프롬프트 100선 자료집', price: '11,000원', url: 'https://kmong.com/gig/936313' }
     ]
   },
 

@@ -130,10 +130,11 @@ Pickle GitHub 앱 연결 저장소로 push하려면 저장소를 앱 설치 설�
 - 2027 PSST 사업계획서 작성기 — https://foreverha13-hub.github.io/business-plan-psst/
 - 포켓몬 카드 시세 도감 — https://foreverha13-hub.github.io/pokemon-card-price-Public-/
 
-크몽 디지털 상품 2종 (승인 완료분)
+크몽 디지털 상품 2종 (승인 완료분 · 2026-12-29 가격 인하 반영)
 
-- N잡 부업 정산 & 마진계산 올인원 엑셀 템플릿 (17,000원) — https://kmong.com/gig/938053
-- 복붙해서 바로 쓰는 AI 프롬프트 실전 팩 100선 (19,000원) — https://kmong.com/gig/936313
+- 2027 N잡러 부업 정산 마진 3.3 세금 엑셀 (13,000원) — https://kmong.com/gig/938053
+- 직장인 실무 복붙 AI 프롬프트 100선 자료집 (11,000원) — https://kmong.com/gig/936313
+- *(참고: 래피드의 같은 상품은 기존 가격 17,000원·19,000원 그대로)*
 
 11호 키트 카드 (`#kit11-card` · 탭 아래 공통 · 2026-12-29 추가)
 
