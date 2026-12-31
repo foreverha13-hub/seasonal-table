@@ -365,6 +365,8 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 .kit-price small { font-size: .7rem; color: #EFEAD9; font-weight: 700; }
 .kit-cta { display: inline-flex; align-items: center; gap: .25rem; padding: .55rem .85rem; border-radius: .7rem; background: var(--terra); color: #fff; font-weight: 900; font-size: .8rem; text-decoration: none; }
 .kit-cta:hover { filter: brightness(1.08); }
+.kit-cta-alt { display: inline-flex; align-items: center; gap: .25rem; padding: .55rem .85rem; border-radius: .7rem; background: #FF5A36; color: #fff; font-weight: 900; font-size: .8rem; text-decoration: none; }
+.kit-cta-alt:hover { filter: brightness(1.08); }
 .kit-note { margin: .55rem 0 0; font-size: .7rem; color: #E7E1CE; }
 
 /* ------------------------------ 모달 ------------------------------ */

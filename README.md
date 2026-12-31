@@ -17,7 +17,7 @@
 | 🍳 **집밥 레시피** | 계절별 집밥 레시피 **32종**(겨울 10 · 봄 9 · 여름 6 · 가을 7). 검색(이름·설명·재료) · 계절 필터 · 태그 필터(저염/소화 편함/15분) · 즐겨찾기 하트. 카드 클릭 → 상세 모달: **인분에 맞춰 자동 곱셈되는 재료**, 쉬운 단계별 조리법, 소금·간장 줄이는 팁, **🛒 장보기에 담기** |
 | 🛒 **자동 장보기** | 식단·레시피에서 담은 재료를 **같은 재료 합산 + 단위 정리**(g→kg, ml→L, 작은술→큰술). 채소·버섯 / 육류·해산물 / 두부·달걀·유제품 / 곡물·건어물 / 양념·기타 5분류 정렬. 체크(취소선) · 직접 추가/삭제 · 체크한 것 지우기 · 전체 비우기 · **📋 카톡용 장보기 복사**. 하단에 쿠팡 파트너스 주방템 4종 + 대가성 문구 |
 | 💡 **계절 살림 팁** | 저염 양념 황금비율 대체표(7행) · 제철 식재료 손질·보관법(8장) · 쿠팡 파트너스 주방템 4종 + 대가성 문구 · 추후 AdSense 자리(`<!-- ADSENSE SLOT -->`) · 무료 웹앱 4종 + 크몽 상품 2종 크로스링크 |
-| 🧾 **11호 키트 카드** (탭 아래 공통) | `#kit11-card` — 4계절 건강 제철 밥상 식단 장보기 엑셀 키트 · 16,000원 · 「지금 바로 받기 (래피드)」 → https://www.latpeed.com/products/jHVGN (크몽 `#1011856` 승인 대기 중) |
+| 🧾 **11호 키트 카드** (탭 아래 공통) | `#kit11-card` — 4계절 건강 제철 밥상 식단 장보기 엑셀 키트 · 16,000원 · 「지금 바로 받기 (래피드)」 → https://www.latpeed.com/products/jHVGN + 크몽 `#1011856` 병행 버튼(16,000원 · 2026-12-31 승인) |
 
 공통 기능
 
@@ -42,7 +42,7 @@ seasonal-table-webapp/
 ├── styles.css          # 크림(#FBF6EE)·올리브(#5E7A3A)·테라코타(#C4653F) 테마, rem 기반 · .big-text
 ├── data.js             # 레시피 32종 · 계절 풀 · 팁 · 쿠팡 상품 4종 · 크로스링크
 ├── app.js              # 식단 생성/바꾸기, 장보기 합산, 필터, 모달, 복사, localStorage
-├── tests/e2e.py        # Playwright Chromium E2E (161개 체크 · 스크린샷 4장 생성)
+├── tests/e2e.py        # Playwright Chromium E2E (162개 체크 · 스크린샷 4장 생성)
 ├── preview/            # mobile_meal.png · mobile_bigtext.png · mobile_shopping.png · desktop_meal.png
 ├── .nojekyll           # GitHub Pages Jekyll 처리 건너뛰기
 └── README.md
@@ -138,11 +138,11 @@ Pickle GitHub 앱 연결 저장소로 push하려면 저장소를 앱 설치 설�
 
 11호 키트 카드 (`#kit11-card` · 탭 아래 공통 · 2026-12-29 추가)
 
-- **4계절 건강 제철 밥상 식단 장보기 엑셀 키트** (16,000원) — https://www.latpeed.com/products/jHVGN (래피드 `AI 머니노트`, 판매 중)
-- 이 웹앱과 같은 레시피 32종·저염 양념·보관 데이터를 가이드북 PDF 33쪽 + 자동 계산 엑셀 6시트 + 체크리스트 2종으로 담은 키트입니다. 크몽에는 같은 상품을 승인 요청 제출(`#1011856`, 승인 대기, 영업일 7일 이내)했고, **승인되어 판매가 시작되면** `.kit-note` 에 크몽 서비스 URL을 병행 표기합니다(현재는 승인 전이라 링크하지 않음).
+- **4계절 건강 제철 밥상 식단 장보기 엑셀 키트** (16,000원) — https://www.latpeed.com/products/jHVGN (래피드 `AI 머니노트`, 판매 중) + 크몽 병행 https://kmong.com/gig/1011856 (16,000원 · 2026-12-31 승인)
+- 이 웹앱과 같은 레시피 32종·저염 양념·보관 데이터를 가이드북 PDF 33쪽 + 자동 계산 엑셀 6시트 + 체크리스트 2종으로 담은 키트입니다. 크몽 `#1011856`이 2026-12-31 승인되어 `#kit11-card`에 `.kit-cta-alt` 「같은 키트 크몽에서도 받기 · 16,000원」 병행 버튼을 추가했습니다.
 - `index.html` 의 `<section class="monetize wrap">` 안 `#kit11-card` · 스타일은 `styles.css` 의 `.kit-card` 블록(올리브·테라코타 — 키트 썸네일 톤).
 
-링크 목록은 `data.js` 의 `LINKS` 에서 관리합니다. **E2E는 허용 목록(COUPANG 4 + APPS 4 + KMONG 2 + LATPEED 1 = 11) 밖의 URL이 화면·소스 어디에도 없으면 통과**합니다. 새 링크를 추가하면 `tests/e2e.py`·`tests/live_verify.py` 의 `ALLOWED` 도 함께 늘리세요.
+링크 목록은 `data.js` 의 `LINKS` 에서 관리합니다. **E2E는 허용 목록(COUPANG 4 + APPS 4 + KMONG 2 + LATPEED 1 + 11호 크몽 1 = 12) 밖의 URL이 화면·소스 어디에도 없으면 통과**합니다. 새 링크를 추가하면 `tests/e2e.py`·`tests/live_verify.py` 의 `ALLOWED` 도 함께 늘리세요.
 
 ---
 
@@ -176,7 +176,7 @@ PYTHONPATH=/workspace/.pylib python3 tests/e2e.py
   - 즐겨찾기·장보기·검색어 등 `localStorage` 새로고침 유지
   - 장보기 합산·단위 통일(들기름 큰술, 밥용 쌀·잡곡 3.36 kg), 체크/추가/삭제/비우기
   - 카톡 공유/장보기 클립보드 복사 내용
-  - 쿠팡 4종 링크 · 대가성 문구 · 크로스링크 10개 + `#kit11-card` 래피드 링크(외부 링크 총 11개)
+  - 쿠팡 4종 링크 · 대가성 문구 · 크로스링크 10개 + `#kit11-card` 래피드·크몽 `#1011856` 병행 링크(외부 링크 총 12개)
   - 가짜 URL 0건(소스 전체 URL 허용 목록 대조) · 금지 의학 효능 표현 0건 · `<!-- ADSENSE SLOT -->` 2곳
   - 콘솔 오류 0 · pageerror 0 · 외부 네트워크 요청 0 · 가로 넘침 없음
 - 스크린샷: `preview/mobile_meal.png`, `preview/mobile_bigtext.png`, `preview/mobile_shopping.png`, `preview/desktop_meal.png`

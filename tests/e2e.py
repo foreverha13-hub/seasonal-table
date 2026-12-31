@@ -48,8 +48,9 @@ APPS = [
     "https://foreverha13-hub.github.io/pokemon-card-price-Public-/",
 ]
 KMONG = ["https://kmong.com/gig/938053", "https://kmong.com/gig/936313"]
+KMONG_KIT11 = "https://kmong.com/gig/1011856"  # 11호 크몽 병행 판매
 LATPEED = ["https://www.latpeed.com/products/jHVGN"]  # 11호 래피드 판매 중
-ALLOWED = set(COUPANG) | set(APPS) | set(KMONG) | set(LATPEED)
+ALLOWED = set(COUPANG) | set(APPS) | set(KMONG) | set(LATPEED) | {KMONG_KIT11}
 # SEO 메타(JSON-LD @context·canonical)에 들어가는 표준 URL도 허용
 ALLOWED_SOURCE = ALLOWED | {
     "http://www.w3.org/2000/svg",
@@ -564,6 +565,10 @@ def main():
         check("#kit11-card 제목·가격·버튼 문구",
               "4계절 건강 제철 밥상 식단 장보기 엑셀 키트" in kit11 and "16,000원" in kit11 and "지금 바로 받기 (래피드)" in kit11, kit11[:120])
         check("#kit11-card 버튼 target=_blank · rel=noopener", kit11_target == "_blank" and "noopener" in kit11_rel, (kit11_target, kit11_rel))
+        k11km = page.locator("#kit11-card a.kit-cta-alt")
+        check("#kit11-card 크몽 병행 링크(#1011856 · 16,000원 · 새 창 · noopener)",
+              k11km.count() == 1 and k11km.get_attribute("href") == KMONG_KIT11 and k11km.get_attribute("target") == "_blank"
+              and "noopener" in (k11km.get_attribute("rel") or "") and "크몽에서도 받기" in kit11 and "승인 대기" not in kit11, k11km.count())
 
         check("가로 넘침 없음(팁 탭)", page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"))
 
@@ -575,7 +580,7 @@ def main():
         external_hrefs = {h for h in hrefs if not h.startswith(base)}
         bad_hrefs = sorted(h for h in external_hrefs if h not in ALLOWED)
         check("페이지의 모든 외부 링크가 허용된 실제 링크", bad_hrefs == [], bad_hrefs)
-        check("외부 링크 개수 = 4(쿠팡)+4(무료앱)+2(크몽)+1(래피드)=11", len(external_hrefs) == 11, (len(external_hrefs), sorted(external_hrefs)))
+        check("외부 링크 개수 = 4(쿠팡)+4(무료앱)+2(크몽 크로스)+1(래피드)+1(11호 크몽)=12", len(external_hrefs) == 12, (len(external_hrefs), sorted(external_hrefs)))
 
         src_all = "".join(read_source(f) for f in ("index.html", "app.js", "data.js", "styles.css"))
         src_urls = {u.rstrip(".,;") for u in re.findall(r"https?://[^\s\"'<>)\]]+", src_all)}
